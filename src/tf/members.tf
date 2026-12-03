@@ -28,6 +28,11 @@ resource "github_membership" "jason_klein" {
   role     = "member"
 }
 
+resource "github_membership" "jugglingdev" {
+  username = "jugglingdev"
+  role     = "member"
+}
+
 resource "github_membership" "sm0862512" {
   username = "sm0862512"
   role     = "member"

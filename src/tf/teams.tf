@@ -30,6 +30,19 @@ module "infra_maintainers_team" {
   )
 }
 
+module "infra_iam_contributors_team" {
+  source = "./modules/team"
+
+  name        = "Infra IAM Contributors"
+  description = "Contributors who can open and approve pull requests in infra-iam"
+  members = concat(
+    [{
+      username = github_membership.jugglingdev.username
+    }],
+    [local.common_team_maintainer],
+  )
+}
+
 module "sgf_devs_website_maintainers_team" {
   source = "./modules/team"
 

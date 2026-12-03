@@ -25,6 +25,10 @@ locals {
       required_check = "Terraform checks"
     }
     infra-iam = {
+      additional_teams = [{
+        id         = module.infra_iam_contributors_team.id
+        permission = "push"
+      }]
       allow_auto_merge = false
       description      = "Manages SGF Devs human identities and access assignments."
       enable_ruleset   = false
@@ -70,6 +74,7 @@ module "infrastructure_repository" {
       },
     ],
     [local.super_admin_team],
+    try(each.value.additional_teams, []),
   )
 }
 
