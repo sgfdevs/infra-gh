@@ -8,6 +8,10 @@ locals {
     bypass     = true
   }
 
+  infrastructure_team_ids = {
+    infra_iam_contributors = module.infra_iam_contributors_team.id
+  }
+
   infrastructure_repositories = {
     infra-app-config = {
       required_check = "Terraform checks"
@@ -30,6 +34,10 @@ locals {
       enable_ruleset   = false
       required_check   = "Terraform checks"
       visibility       = "private"
+      additional_teams = [{
+        key        = "infra_iam_contributors"
+        permission = "push"
+      }]
     }
     infra-k8s-apps = {
       required_check             = "checks / Kubernetes checks"
@@ -70,10 +78,10 @@ module "infrastructure_repository" {
       },
     ],
     [local.super_admin_team],
-    each.key == "infra-iam" ? [{
-      id         = module.infra_iam_contributors_team.id
-      permission = "push"
-    }] : [],
+    [for team in try(each.value.additional_teams, []) : {
+      id         = local.infrastructure_team_ids[team.key]
+      permission = team.permission
+    }],
   )
 }
 
