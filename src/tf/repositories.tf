@@ -70,6 +70,10 @@ module "infrastructure_repository" {
       },
     ],
     [local.super_admin_team],
+    each.key == "infra-iam" ? [{
+      id         = module.infra_iam_contributors_team.id
+      permission = "push"
+    }] : [],
   )
 }
 
